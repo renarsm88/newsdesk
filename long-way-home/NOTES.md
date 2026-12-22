@@ -20,6 +20,7 @@ Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f
 Part 1, island survival, is built (`survival.js`): day and night, hunger, fishing, hunting, shelter, blizzard, cave, shipwreck, wolves, a bear, and four strangers (Nils and Amara are loyal, Viktor steals the food at night and can be forgiven later, Tess depends on whether Katja shares food). Anyone can die; `S.loot.crew` and `S.loot.dead` keep track, and the ending counts who made it home.
 The new scenes use free voices until he has approved the words. Then run `voices_eleven.py` without `--free` (about 9,900 credits).
 
+The passengers: twenty fully detailed people made from ten invented faces (`p0` to `p9` in tools/build_people.py). New characters: photos only of people who agreed; for anyone else, invent the face.
 The ship: no checklist on screen. 5 to 9 calm minutes (talks in `STORY.cruise`, sunset, dance), then the captain's ice warning and a hidden 155 second limit to search. Only what she found goes along; every character carries one thing (`BROUGHT` in game.js) and shares it once they join her.
 His answers for the plot arrive through the private form "Our story" (https://claude.ai/artifact/Hz99AhwXuTosBTJEnm54U9, document `answers/reni`). Private: use them for the story, never copy them into this public repository without asking.
 

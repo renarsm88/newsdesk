@@ -11,6 +11,9 @@ async function loadPerson(url){ const j=await (await fetch(url)).json(),bin=atob
 async function loadPeople(on){ let n=0; await Promise.all(HUMANS.map(async h=>{ HUM[h]=await loadPerson(`people/${h}.json`); on&&on(++n/HUMANS.length); })); }
 
 let crewReady=null; const loadCrew=()=>crewReady||(crewReady=Promise.all(CREWIDS.map(async h=>{ try{ HUM[h]=await loadPerson(`people/${h}.json`); }catch(e){ console.info('no',h); } })));
+// the passengers of the cruise: ten invented people, each on board twice in different clothes
+const PASS=['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'],PFEM=[1,0,1,0,1,0,1,0,1,0],PTINT=['#7c78a8','#8f8672','#c98a8a','#a9bfa0','#c06a62','#7f9fc4','#c98fb0','#c9a05c','#9fc0b0','#a8b4cc']; let passReady=null;
+const loadPass=()=>passReady||(passReady=Promise.all(PASS.map(async h=>{ try{ HUM[h]=await loadPerson(`people/${h}.json`); }catch(e){ console.info('no',h); } })));
 /* ---- a person ---- */
 const qE=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z)),qU=(a,b)=>new T.Quaternion().setFromUnitVectors(a.clone().normalize(),b.clone().normalize());
 const personOld=person;

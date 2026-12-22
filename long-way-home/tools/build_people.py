@@ -15,6 +15,7 @@ def dye(im,color,mask=None,gain=1.15):
     k=np.clip((l/ref-1)*.55+1,.35,1.5)[...,None]; out=np.clip(k*hexc(color),0,255); r=a.copy(); r[m]=out[m]; return Image.fromarray(r.astype(np.uint8))
 def outfit_tex(p):
     o=cat('outfits',p['outfit']); im=tex(o['material']['diffuse']).convert('RGB'); a=np.asarray(im).astype(float); H,W=a.shape[:2]; yy,xx=np.mgrid[0:H,0:W]/H
+    if p.get('raw'): return im,o['material'].get('normal')
     n=p['outfit']
     if n in('female_casualsuit01','female_sportsuit01'): top=(yy<.425)|((xx>.71)&(yy<.9)); leg=~top
     elif n=='male_casualsuit06': top=yy<.42; leg=~top
@@ -180,6 +181,7 @@ def build(name,p):
         m['extras']=extra or {}; G.mt.append(m); return len(G.mt)-1
     prims={}
     def addp(node,X,T,U,uvs,W,material,morph=None,col=None,nrmT=None):
+        if not len(T): return
         N=normals(X,T) if nrmT is None else nrmT
         if U is not None: vi,uv,I=split(T,U,len(X),uvs)
         else: vi=np.unique(T); inv=np.zeros(len(X),int); inv[vi]=np.arange(len(vi)); I=inv[T]; uv=None
@@ -198,7 +200,7 @@ def build(name,p):
     # skin that lies well under the clothes is never seen, so leave it out
     ot0,_=quads(oa); on0=normals(OX,ot0); ot_=cKDTree(OX); bl=np.unique(np.concatenate([np.array(l) for l in loops(ot0)])) if loops(ot0) else np.array([0]); bt_=cKDTree(OX[bl]); FN0=normals(P,bodytris()[0]); dd_,ii_=ot_.query(P,3); near_=dd_[:,0]<.45; out_=((OX[ii_]-P[:,None])*FN0[:,None]).sum(-1).max(1)>-.06; far_=bt_.query(P)[0]>.42; hid=near_&out_&far_&(SW[:,BI['head']]<.2)
     dm=np.zeros(len(P),bool); dm[list(drop)]=True; dm|=hid; lg=SW[:,[BI[b] for b in BI if b.startswith(('upperleg','lowerleg'))]].sum(1); dm|=(lg>.6)&(P[:,1]>.75); keep=~dm[FV].all(1); aff=np.max([np.abs(x).max(1) for x in ds.values()],0)>2e-3; face=aff[FV].any(1)|(SW[FV][:,:,BI['head']].mean(1)>.6)
-    ft,_=bodytris(); FN=normals(P,ft); st=G.image(skin_tex(p),2048 if p.get('hero') else 1024,88); sk=mat(st,rough=.5,extra={'k':'skin'}); MO=[ds[k] for k in keys]
+    ft,_=bodytris(); FN=normals(P,ft); st=G.image(skin_tex(p),2048 if p.get('hero') else 1024,80 if p.get('extra') else 88); sk=mat(st,rough=.5,extra={'k':'skin'}); MO=[ds[k] for k in keys]
     T,U=bodytris(keep&face); 
     def fullmorph(T,U,node,m): addp(node,P,T,U,UV,SW,m,MO,nrmT=FN)
     # morph normals must come from the whole head
@@ -219,13 +221,13 @@ def build(name,p):
         return G.image(im,size,png=True)
     b=cat('eyebrows',p['brows']); prx('brows',b,mat(ptex(b['material']['diffuse'],p['browc'],512,1.9),rough=.9,mode='BLEND',ds_=True,extra={'k':'brow'}),True)
     b=cat('eyelashes',p.get('lashes','eyelashes01')); prx('lashes',b,mat(ptex(b['material']['diffuse'],'#140c0a'),rough=.9,mode='BLEND',ds_=True,extra={'k':'brow'}),True)
-    b=cat('teeth',p.get('teeth','teeth_base')); tm_,ta_=proxy(b['file']); tx_=fit(tm_,ta_,P); tc=tx_.mean(0); tx_=(tx_-tc)*[.93,.96,.95]+tc-[0,0,.03]; prx('teeth',b,mat(ptex(b['material']['diffuse']),rough=.25,ds_=True),True,X=tx_,lock=(tx_[:,1]<tc[1]-.02).astype(float)); prx('tongue',CAT['tongue'],mat(G.image(tex('tongue_tongue01.jpg'),256),rough=.4),True)
+    if not p.get('extra'): b=cat('teeth',p.get('teeth','teeth_base')); tm_,ta_=proxy(b['file']); tx_=fit(tm_,ta_,P); tc=tx_.mean(0); tx_=(tx_-tc)*[.93,.96,.95]+tc-[0,0,.03]; prx('teeth',b,mat(ptex(b['material']['diffuse']),rough=.25,ds_=True),True,X=tx_,lock=(tx_[:,1]<tc[1]-.02).astype(float)); prx('tongue',CAT['tongue'],mat(G.image(tex('tongue_tongue01.jpg'),256),rough=.4),True)
     if p.get('hair'):
         b=cat('hair',p['hair']); hx=None
         if p.get('hairlong'):
             hm_,ha=proxy(b['file']); hx=fit(hm_,ha,P); y1=joint(P,'head')[1]-.2; d_=np.clip(y1-hx[:,1],0,None); hx[:,1]-=d_*(p['hairlong']-1); sy=joint(P,'upperarm01.L')[1]; u_=np.clip((sy+1.0-hx[:,1])/1.4,0,1); fr=hx[:,2]>joint(P,'neck01')[2]+.1; hx[:,0]=np.where(fr,np.sign(hx[:,0])*np.maximum(np.abs(hx[:,0]),.55*u_+np.abs(hx[:,0])*(1-u_)),hx[:,0]); bv=np.unique(FV[(SW[FV][:,:,BI['head']].max(1)<.3)]); BQ=np.r_[P[bv],OX]; BN_=np.r_[FN[bv],normals(OX,quads(oa)[0])]
             for m_ in(.14,.12): hx=np.where((hx[:,1]<y1)[:,None],outside(hx,BQ,BN_,m_),hx)
-        prx('hair',b,mat(ptex(b['material']['diffuse'],p['hairc'],1024 if not p.get('hero') else 2048),rough=.78 if p['male'] else .58,mode='MASK',ds_=True,extra={'k':'hair'}),X=hx)
+        prx('hair',b,mat(ptex(b['material']['diffuse'],p['hairc'],512 if p.get('extra') else 1024 if not p.get('hero') else 2048),rough=.78 if p['male'] else .58,mode='MASK',ds_=True,extra={'k':'hair'}),X=hx)
     im,nm=outfit_tex(p); OW=np.maximum(pdelta(oa,SW),0); OW/=OW.sum(1,keepdims=True); hd_=SW[:,BI['head']]>.3; OT,OU=quads(oa); up=(OW[:,[i for b,i in BI.items() if b.startswith(('spine01','spine02','spine03','clavicle','upperarm','lowerarm'))]].sum(1)>.5)|(OX[:,1]>joint(P,'upperleg01.L')[1]+.9); uf=up[OT].any(1); omt=mat(G.image(im,2048 if p.get('hero') else 1024,88),rough=.92,nrm=G.image(tex(nm).convert('RGB'),1024,86) if nm else None,ds_=True,extra={'k':'cloth'}); ouv=oa['uvs'].reshape(-1,2); ON=normals(OX,OT); addp('outfitU',OX,OT[uf],OU[uf],ouv,OW,omt,nrmT=ON); addp('outfit',OX,OT[~uf],OU[~uf],ouv,OW,omt,nrmT=ON)
     s=cat('shoes',p['shoes']); si=tex(s['material']['diffuse']).convert('RGB'); si=dye(si,p['shoec']) if p.get('shoec') else si; prx('shoes',s,mat(G.image(si,512),rough=.55,ds_=True))
     if p.get('coat'):
@@ -271,5 +273,18 @@ PEOPLE.update({
  'amara':dict(male=0,cm=172,old=.25,muscle=.5,weight=.48,race={'african':.85,'caucasian':.15},skin='young_african_female',eyes='darkbrown',brows='eyebrow001',browc='#15100e',hairc='#1a1210',hair='braid01',lips='#8a4744',outfit='female_casualsuit01',top='#3f7f8f',legs='#2f3a48',shoes='shoes04',shoec='#3a332e',coat='#2f7f8c'),
  'viktor':dict(male=1,cm=181,old=.2,muscle=.55,weight=.42,skin='middleage_caucasian_male',eyes='ice',brows='eyebrow005',browc='#1d1714',hairc='#221a17',hair='short04',stubble=1.1,outfit='male_casualsuit03',top='#3b2f45',legs='#22242a',shoes='shoes01',shoec='#1d1a18',coat='#2b2b33',mods={'head/head-invertedtriangular':.45,'cheek/l-cheek-bones-incr':.5,'cheek/r-cheek-bones-incr':.5,'nose/nose-hump-incr':.35}),
  'tess':dict(male=0,cm=165,muscle=.55,weight=.4,race={'asian':.7,'caucasian':.3},skin='young_asian_female',eyes='brown',brows='eyebrow011',browc='#1c1412',hairc='#241815',hair='bob01',lips='#b8605c',outfit='female_sportsuit01',top='#7a9a3f',legs='#2c2f36',shoes='shoes04',coat='#7a9a3f')})
+# passengers on the cruise: invented faces, no speaking parts, so no teeth and no winter coat
+E=lambda **k:dict(extra=1,ts=768,**k)
+PEOPLE.update({
+ 'p0':E(male=0,cm=171,muscle=.5,weight=.45,skin='young_caucasian_female',eyes='blue',brows='eyebrow002',browc='#7a5a38',hairc='#c79a5c',hair='toigo_curled_under_bob',lips='#c4525a',outfit='toigo_halter_dress_midi',top='#a8283a',shoes='shoes04',shoec='#2b2226',mods={'head/head-oval':.4,'nose/nose-point-up':.25}),
+ 'p1':E(male=1,cm=183,old=.35,muscle=.6,weight=.52,race={'african':1},skin='middleage_african_male',eyes='darkbrown',brows='eyebrow006',browc='#15100e',hairc='#15110f',hair='short01',stubble=.8,outfit='toigo_suit_with_dinner_jacket',top='#22242c',raw=1,shoes='shoes02',mods={'head/head-square':.4}),
+ 'p2':E(male=0,cm=162,old=.75,muscle=.45,weight=.6,skin='old_caucasian_female',eyes='grey',brows='eyebrow003',browc='#a89f94',hairc='#d5cfc6',hair='toigo_inverted_bob',lips='#b0585a',outfit='toigo_female_suit',top='#6d86a8',shoes='shoes05',mods={'head/head-round':.4}),
+ 'p3':E(male=1,cm=176,old=.8,muscle=.42,weight=.66,race={'asian':.8,'caucasian':.2},skin='old_asian_male',eyes='brown',brows='eyebrow009',browc='#8f8a84',hairc='#aaa59e',hair='short04',outfit='male_casualsuit04',top='#8a9468',legs='#4a4238',shoes='shoes01',mods={'head/head-round':.3}),
+ 'p4':E(male=0,cm=168,muscle=.5,weight=.5,race={'african':.7,'caucasian':.3},skin='young_african_female',eyes='brown',brows='eyebrow001',browc='#17110e',hairc='#1d1412',hair='elvs_reverse_french_braid_bun',lips='#8f3f4c',outfit='toigo_dress_with_tiered_skirt',top='#e0a63a',shoes='shoes04',shoec='#2b2226',mods={'head/head-oval':.3,'mouth/mouth-lowerlip-volume-incr':.4}),
+ 'p5':E(male=1,cm=179,muscle=.55,weight=.46,race={'caucasian':.6,'asian':.4},skin='young_asian_male',eyes='darkbrown',brows='eyebrow005',browc='#1a1412',hairc='#1c1512',hair='culturalibre_hair_02',outfit='male_casualsuit04',top='#e9e4d8',legs='#2e3a52',shoes='shoes03',mods={'head/head-rectangular':.3}),
+ 'p6':E(male=0,cm=174,old=.35,muscle=.5,weight=.47,race={'asian':1},skin='middleage_asian_female',eyes='darkbrown',brows='eyebrow011',browc='#1b1412',hairc='#1a1413',hair='rehmanpolanski_hair_bun_brown',lips='#b04452',outfit='toigo_halter_dress_midi',top='#1f5f5a',shoes='shoes04',shoec='#2b2226',mods={'head/head-invertedtriangular':.3}),
+ 'p7':E(male=1,cm=187,muscle=.7,weight=.5,skin='young_caucasian_male2',tone=(.9,.8,.7),eyes='green',brows='eyebrow008',browc='#2f2018',hairc='#3a281d',hair='short03',stubble=1.0,outfit='male_casualsuit06',top='#4a7a9a',legs='#d8ccb4',shoes='shoes01',mods={'chin/chin-prominent-incr':.3,'nose/nose-hump-incr':.3}),
+ 'p8':E(male=0,cm=165,old=.4,muscle=.45,weight=.68,race={'caucasian':.6,'african':.4},skin='middleage_caucasian_female',tone=(.86,.74,.64),eyes='brown',brows='eyebrow004',browc='#2b1c15',hairc='#4a2a1c',hair='toigo_blunt_bob_with_bangs',lips='#a84650',outfit='female_casualsuit01',top='#2f5f9a',legs='#f0eadc',shoes='shoes05',mods={'head/head-round':.4}),
+ 'p9':E(male=1,cm=172,old=.45,muscle=.45,weight=.72,skin='middleage_caucasian_male',eyes='brownlight',brows='eyebrow007',browc='#6a4a30',hairc='#6e4c33',beardc='#7a5638',hair='short02',stubble=1.7,outfit='toigo_suit_with_jacket_and_bowtie',top='#3a3a40',raw=1,shoes='shoes02',mods={'head/head-fat-incr':.3} if 'head/head-fat-incr' in str(TM) else {})})
 if __name__=='__main__':
     for n in (sys.argv[2:] or PEOPLE): build(n,PEOPLE[n])

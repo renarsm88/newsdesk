@@ -61,6 +61,9 @@ let animate=function(P,dt){ // pose blending
   if(P.pose==='wave') Object.assign(q,{ra:-2.75,rz:.35+Math.sin(t*7)*.4,re:-.2});
   if(P.pose==='point') Object.assign(q,{ra:-1.55,re:0});
   if(P.pose==='hug') Object.assign(q,{la:-1.35,ra:-1.35,lz:.35,rz:-.35,le:-.7,re:-.7,tx:.08,hx:.15});
+  if(P.pose==='lounge') Object.assign(q,{y:-.5,bx:-.35,ll:-1.02,rl:-1.12,lk:.12,rk:.34,la:-.25,ra:-.4,le:-.5,re:-.9,hx:.12,hy:Math.sin(t*.3)*.3});
+  if(P.pose==='drink'){ const u=Math.max(0,Math.sin(t*.45)-.82)*5; Object.assign(q,{ra:-.35-u*.75,rz:.1-u*.12,re:-1.55-u*.5,la:Math.sin(t*1.1)*.06,le:-.25,hy:Math.sin(t*.6)*.3,hx:-u*.18,tz:Math.sin(t*.7)*.02}); }
+  if(P.pose==='dance'){ const b=t*5.4,h=Math.sin(b*.5),d=P.seed%3; Object.assign(q,{y:-Math.abs(Math.sin(b*.5))*.045,ll:h>0?-.28*h:0,rl:h<0?.28*h:0,lk:.12+Math.max(0,h)*.55,rk:.12+Math.max(0,-h)*.55,tz:h*.1,tx:.05,la:d<1?-2.5+Math.sin(b)*.3:-.5+h*.45,ra:d<1?-2.5-Math.sin(b)*.3:-.5-h*.45,lz:d<1?-.35:-.32,rz:d<1?.35:.32,le:d<1?-.5:-1.35,re:d<1?-.5:-1.35,hx:Math.sin(b)*.06,hy:h*.18}); }
   if(P.pose==='rail') Object.assign(q,{la:-.75,ra:-.75,le:-.85,re:-.85,tx:.12,hy:P.look||0});
   const j=P.j||(P.j={...q}); for(const n in q) j[n]+=(q[n]-j[n])*k;
   P.b.position.y=j.y; P.b.rotation.x=j.bx; P.torso.rotation.set(j.tx,0,j.tz); P.head.rotation.set(j.hx,j.hy,0); P.lA.rotation.set(j.la,0,j.lz); P.rA.rotation.set(j.ra,0,j.rz); P.lA.elbow.rotation.x=j.le; P.rA.elbow.rotation.x=j.re; P.lL.rotation.x=j.ll; P.rL.rotation.x=j.rl; P.lL.knee.rotation.x=j.lk; P.rL.knee.rotation.x=j.rk;
