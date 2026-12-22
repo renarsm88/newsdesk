@@ -1,0 +1,29 @@
+# The long way home
+
+A first-person 3D story game Reni is making as a surprise for his girlfriend Katja. She plays Katja; Reni is with her in the story.
+Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f2c-a686-dd3437ee5854). It can be edited from inside the page too, so always read the live files and carry those edits over before publishing.
+
+## What he asked for
+- One continuous story, nothing to click through. Film scenes show both of them; everything she plays is in first person.
+- Katja: from Serbia, 167 cm, brown eyes, long dark hair, white top, wide jeans, otter hat. Reni: from Latvia, 190 cm, brown swept hair, stubble, beige shirt. Stats fit where they come from.
+- A big cruise ship full of people. Realistic bodies, lips in sync with real voices.
+- No markers or directions and no glowing items: she has to search and find things herself.
+- Nothing ready-made on the islands: she makes the axe, cuts trees, builds fires and the raft.
+- Solid people and barrels. A bag (I), team stats 1 to 100 that grow slowly (T).
+- Health returns 1 point a minute. A barrel costs 1.5, other dangers more. Rakija and red mushrooms make the screen sway.
+- If Katja dies after landing she starts again from the shore. If Reni dies she goes on alone and it gets harder.
+- More characters will come: he sends names and photos.
+
+## Files
+- `story.js` names, looks, stats, bottle messages, background talk, endings. `game.js` chapters and rules. `engine.js` sky, sea, camera effects, sound, voices.
+- `human.js` loads `people/*.glb` and moves them. `people.js` older sculpted people, still used for the otter hat and helpers. `ship.js` cruise ship and crowd (`crowd.json`). `models.js` island, props, raft.
+- `voices.mp3` and `voices.json`: every spoken line with mouth-shape timing.
+
+## Tools (Python, in `tools/`)
+- `voices.py GAME_JS OUTDIR` records all lines found in game.js and story.js with Kokoro (needs kokoro-v1.0.onnx and voices-v1.0.bin beside it). Run it again after changing any line, or that line is silent.
+- `build_people.py OUTDIR [name]` makes the people; the PEOPLE table at the bottom holds height, face, hair and clothes. Needs MHDATA pointing at the `assets` folder of the `ara3d-data` npm package (CC0 MakeHuman data; only its data is read).
+- `build_crowd.py crowd.json` makes the crowd bodies. `browser-test.js` is the Playwright helper; its paths need adjusting.
+
+## Ideas not done yet
+- Motion-captured animation (movement is written in code now).
+- His own recorded voice, real memories in the bottles, more characters.

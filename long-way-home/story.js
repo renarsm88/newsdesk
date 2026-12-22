@@ -11,6 +11,53 @@ const STORY = {
     "I like who I am when I'm with you.",
     "Wherever we end up, I'm glad it's us."
   ],
+  // Background talk, shown above people's heads while you play. Each group is one short exchange.
+  banter: {
+    deck: [
+      [['twinA', 'Is the horizon supposed to tilt like that?'], ['twinB', 'Look at me, not at the horizon.']],
+      [['twinB', 'I could steer this ship, you know.'], ['twinA', 'Please ask the captain first.']],
+      [['twinB', 'Best honeymoon so far.'], ['twinA', 'It is our only honeymoon.']],
+      [['cook', 'Who moved my big spoon?']],
+      [['cook', 'Soup in an hour, if the sea behaves.'], ['twinA', 'Could mine be just bread?']],
+      [['captain', 'Easy now, old girl. Easy.']],
+      [['captain', 'Bea, is the stove off?'], ['cook', 'It is always off when you ask, Captain.']],
+      [['him', 'I should have packed a warmer jacket.']],
+      [['him', 'Look at that sunset. I ordered it specially.'], ['her', 'Sure you did.']]
+    ],
+    storm: [
+      [['twinA', 'I take it back. I liked the gentle tilting.'], ['twinB', 'Hold my hand. Bend your knees.']],
+      [['twinB', 'Did you see that lightning?'], ['twinA', 'My eyes are closed.']],
+      [['cook', 'There go my good plates.']],
+      [['cook', 'Captain! Is this normal?'], ['captain', 'Normal enough. Stay off the rails!']],
+      [['captain', 'That wind has turned. I do not like it.']],
+      [['him', 'Katja, watch out for those barrels!']],
+      [['him', 'Okay, this part was not in the brochure.'], ['her', 'There was a brochure?']]
+    ],
+    island: [
+      [['him', 'I think that tree is following us.'], ['her', 'You walked in a circle.']],
+      [['him', 'What would you eat first, back home?'], ['her', 'Something hot. Anything hot.']],
+      [['her', 'Can you still feel your toes?'], ['him', 'I can feel four. Good enough.']],
+      [['him', 'It is pretty here, in a terrible way.']],
+      [['her', 'Are you humming?'], ['him', 'It keeps the cold out. And the boars.']],
+      [['him', 'Listen. No engines, no phones.'], ['her', 'No heating.']]
+    ],
+    raft: [
+      [['him', 'Is the raft meant to creak like that?'], ['her', 'That is the sound of quality.']],
+      [['him', 'I named her. The Marigold Two.'], ['her', 'Let us keep this one floating.']],
+      [['captain', 'Mind the ice. The big part is under the water.']],
+      [['captain', 'Good hands on that sail, sailor.'], ['her', 'I had to learn fast.']],
+      [['cook', 'When we get home, I am making soup for everyone.'], ['captain', 'I will hold you to that, Bea.']],
+      [['twinA', 'I am seasick again.'], ['twinB', 'Then we are nearly home.']],
+      [['twinB', 'Can I steer for a bit?'], ['twinA', 'Please do not encourage her.']]
+    ],
+    beacon: [
+      [['twinA', 'Do you think anyone is out there?'], ['twinB', 'Someone always is.']],
+      [['cook', 'My feet are two blocks of ice.'], ['captain', 'Keep walking, Bea. It helps.']],
+      [['captain', 'This beacon was old when I was young.']],
+      [['twinB', 'We are telling everyone about this.'], ['twinA', 'Nobody will believe us.']],
+      [['him', 'After you. You earned this one.']]
+    ]
+  },
   // Starting stats, 1 to 100. They grow slowly through use, and slower the higher they get.
   stats: {
     her:     { Speed: 60, Strength: 63, Swimming: 77, Cold: 34, Gathering: 46, Sailing: 21 },

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>The long way home</title>
-<meta name="claude:search" content="A single-player 3D story adventure game about a couple on a boat trip that ends in a shipwreck. The player scouts the boat, escapes flooding cabins, swims to the surface, survives the cold on a snowy forest island with health and warmth bars and character stats that grow slowly, builds a raft and sails to other islands to find survivors. Stylised low-poly look with film-like cutscenes, for keyboard and mouse or touch.">
+<meta name="claude:search" content="A first-person 3D survival story game with fully voiced film-like scenes. The player is Katja, on a cruise with Reni that hits an iceberg: search the ship, escape flooding cabins, swim to the surface, then survive a snowy forest island by crafting an axe, cutting trees, building fires and a raft, and sailing to rescue other survivors. Realistic characters with lip-synced speech, for keyboard and mouse or touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@500;700&display=swap">
 <style>
@@ -26,12 +26,11 @@ h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin
 #frost{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(transparent 38%,rgba(214,238,255,.38) 72%,rgba(240,250,255,.92))}#vit,#team{width:max-content}#team{display:grid;grid-template-columns:auto 90px;gap:4px 10px;align-items:center;background:rgba(16,34,50,.72);border-radius:12px;padding:8px 14px;font-size:14px}#team:empty{display:none}#team div{height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden}#team i{display:block;height:100%;background:#8fd694}#team i.low{background:#f0524f}
 #toast{position:absolute;right:max(16px,env(safe-area-inset-right));top:76px;text-align:right;font-weight:700;color:#c9f2b8;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .4s}
 .team{background:#1b3549;padding:24px;border-radius:16px;width:min(860px,100%);display:grid;gap:16px;margin:auto}.team h2{font-size:34px}.team p{margin:0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 26px}#cards h3{margin:0;font:400 23px/1.2 "DM Serif Display",Georgia,serif}#cards small{display:block;font-size:14px;margin-bottom:6px;color:#cfdce6}#cards dl{margin:0;display:grid;grid-template-columns:84px 1fr 28px;gap:5px 8px;align-items:center;font-size:15px}#cards dt,#cards dd{margin:0}#cards dd:nth-of-type(2n){text-align:right;font-weight:700}#cards .b{height:9px;border-radius:5px;background:rgba(0,0,0,.4);overflow:hidden}#cards .b i{display:block;height:100%;background:#7fb8d8}#cards .hi i{background:#8fd694}#cards .lo i{background:#f0814f}
-#bagL{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#bagL div{display:grid;gap:4px;justify-items:start;align-content:start;font-size:15px}#bagL img{width:100%;aspect-ratio:1.2;object-fit:contain;background:#2b4d64;border-radius:10px}#bagL b{font-size:16px}#bagL button{min-height:44px;padding:8px 14px;background:#28475f}
+#bagL,#craft{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}#bagL div,#craft div{display:grid;gap:4px;justify-items:start;align-content:start;font-size:15px}#bagL img,#craft img{width:100%;aspect-ratio:1.2;object-fit:contain;background:#2b4d64;border-radius:10px}#bagL b,#craft b{font-size:16px}#bagL button,#craft button{min-height:44px;padding:8px 14px;background:#28475f}
 #dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 3px #000}
 #hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(transparent 35%,rgba(190,20,20,.75))}
 #top{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:8px;z-index:5}
-#mark{position:absolute;left:0;top:0;text-align:center;font-weight:700;font-size:14px;text-shadow:0 1px 4px #000}
-#mark i{display:block;width:14px;height:14px;margin:0 auto 5px;background:var(--hot);border:2px solid #fff;transform:rotate(45deg)}
+#talk{position:absolute;left:0;top:0;width:max-content;max-width:min(230px,60vw);background:rgba(16,34,50,.72);border-radius:10px;padding:6px 11px;font-size:14px;line-height:1.35;text-align:center}#talk b{display:block;color:#ffc3a3}
 #hint{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);background:var(--ink);color:#1c2b38;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
 #air{position:absolute;left:50%;top:max(110px,16%);transform:translateX(-50%);width:min(300px,60vw);text-align:center;font-weight:700;text-shadow:0 1px 4px #000}
 #air div{height:12px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;margin-top:4px}#air i{display:block;height:100%;background:#8fe3f2}
@@ -42,7 +41,7 @@ h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin
 #fade{position:fixed;inset:0;background:#05090d;opacity:0;pointer-events:none;z-index:3}
 #tint{position:fixed;inset:0;pointer-events:none;background:radial-gradient(rgba(10,70,90,.25) 25%,rgba(0,20,34,.85));opacity:0;transition:opacity .4s}
 #card{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:8px;padding:20px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 14px rgba(0,0,0,.6)}#card p{margin:0;font-size:18px}
-.sheet{position:fixed;inset:0;display:grid;place-items:center;background:rgba(6,14,22,.66);z-index:8;padding:20px;overflow:auto}
+.sheet{position:fixed;inset:0;display:grid;place-items:safe center;background:rgba(6,14,22,.66);z-index:8;padding:20px;overflow:auto}
 .note{background:#fffdf8;color:#26323b;padding:30px 28px;width:min(460px,100%);border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:19px}.note p{margin:0 0 20px;white-space:pre-line}
 .panel{background:#1b3549;padding:26px;border-radius:16px;width:min(440px,100%);display:grid;gap:12px}.panel h2{font-size:36px}.panel p{margin:0}
 #touch{position:fixed;inset:0;pointer-events:none;z-index:1}
@@ -52,27 +51,27 @@ h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin
 #end{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:24px;overflow:auto;text-align:center;background:rgba(12,18,38,.5)}#end>div{max-width:600px;display:grid;gap:16px;justify-items:center}#end p{margin:0;font-size:20px;white-space:pre-line}
 @media(max-width:600px){#left{top:calc(max(16px,env(safe-area-inset-top)) + 54px);max-width:80vw}#air{top:270px}#toast{top:130px}}
 @media(max-height:520px){h1,h2{font-size:36px}#title{gap:8px}#pads{grid-template-columns:1fr 1fr}}
+button:disabled{opacity:.45;cursor:default}
 </style></head><body>
 <canvas id="c" aria-label="3D game view"></canvas>
 <div id="tint"></div><div id="frost"></div><div id="hurt"></div>
 <div id="touch" hidden><div id="stick"><i></i></div><div id="pads"><button id="pE">Use</button><button id="pJ">Jump</button><button id="pD">Dive</button></div></div>
-<div id="hud" hidden><div id="left"><div id="goal"></div><div id="vit"><span>Health</span><div><i id="hpB"></i></div><span class="wm">Warmth</span><div class="wm"><i id="wmB"></i></div></div><div id="team"></div></div><div id="dot"></div><div id="toast"></div><div id="mark"><i></i><span></span></div><div id="hint" hidden></div><div id="air" hidden>Breath<div><i></i></div></div></div>
+<div id="hud" hidden><div id="talk" hidden><b></b><span></span></div><div id="left"><div id="goal"></div><div id="vit"><span>Health</span><div><i id="hpB"></i></div><span class="wm">Warmth</span><div class="wm"><i id="wmB"></i></div></div><div id="team"></div></div><div id="dot"></div><div id="toast"></div><div id="hint" hidden></div><div id="air" hidden>Breath<div><i></i></div></div></div>
 <div class="bar" id="b1"></div><div class="bar" id="b2"></div><div id="fade"></div>
 <div id="card"><h2></h2><p></p></div><div id="say" aria-live="polite"></div>
 <div id="top"><button id="skip" hidden>Skip scene</button><button id="bagB" hidden>Bag</button><button id="teamB" hidden>Team</button><button id="pause" hidden>Pause</button></div>
-<section id="title"><h1>The long way home</h1><p>A boat trip for two. A storm nobody saw coming. An island that isn't on the map.</p>
+<section id="title"><h1>The long way home</h1><p>A cruise for two. A storm nobody saw coming. An island that isn't on the map.</p>
 <p id="load">Getting the boat ready…</p>
-<div class="row" id="menu" hidden><button class="main" id="play">Start the story</button><button id="cont" hidden>Continue</button><button id="chb">Chapters</button></div>
-<div id="chaps" hidden></div></section>
-<div class="sheet" id="noteS" hidden><div class="note"><p id="noteT"></p><button class="main" id="noteX">Keep it safe</button></div></div>
+<div class="row" id="menu" hidden><button class="main" id="cont" hidden>Continue the story</button><button class="main" id="play">Play</button></div></section>
+<div class="sheet" id="noteS" hidden style="background:none;pointer-events:none"><div class="note"><p id="noteT"></p></div></div>
 <div class="sheet" id="pauseS" hidden><div class="panel"><h2>Paused</h2>
-<p id="help">You see through Katja's eyes. Move with W A S D and look with the mouse: click the picture once so the mouse can look freely, and press Esc to get it back. The left and right arrow keys also turn. Hold Shift to run, Space to jump or swim up, C to dive, E to use or search things, I for your bag. On the islands, stay near fires: when your warmth runs out, you start losing health. T shows everyone's stats.</p>
-<button class="main" id="resume">Keep playing</button><button id="qual">Picture: sharp</button><button id="hatB" hidden></button><button id="mute">Turn sound off</button><button id="again">Restart this chapter</button><button id="home">Back to title</button></div></div>
-<div class="sheet" id="bagS" hidden><div class="team"><h2>Katja's bag</h2><p id="bagE">Nothing in here yet. Search lockers, chests and coolers.</p><div id="bagL"></div><button class="main" id="bagX">Keep playing</button></div></div>
+<p id="help">You see through Katja's eyes. Move with W A S D and look with the mouse: click the picture once so the mouse can look freely, and press Esc to get it back. The left and right arrow keys also turn. Hold Shift to run, Space to jump or swim up, C to dive, E to use or search things, I for your bag. On the islands, the cold wears you down: make fires from your bag to warm up. Health comes back very slowly, so eat what you find. T shows everyone's stats.</p>
+<button class="main" id="resume">Keep playing</button><button id="qual">Picture: sharp</button><button id="hatB" hidden></button><button id="mute">Turn sound off</button><button id="again">Go back to the last checkpoint</button><button id="chb">Jump to a part of the story</button><div id="chaps" hidden></div><button id="home">Back to title</button></div></div>
+<div class="sheet" id="bagS" hidden><div class="team"><h2>Katja's bag</h2><p id="bagE">Nothing in here yet. Search lockers, chests and coolers.</p><div id="bagL"></div><h2 id="craftH" hidden>Make something</h2><div id="craft"></div><button class="main" id="bagX">Keep playing</button></div></div>
 <div class="sheet" id="teamS" hidden><div class="team"><h2>Your team</h2><p>Everyone starts with strengths and weak spots from 1 to 100. Using a skill raises it, but slowly, and the last points are the hardest.</p><div id="cards"></div><button class="main" id="teamX">Keep playing</button></div></div>
 <div class="sheet" id="dead" hidden style="background:rgba(8,12,20,.86)"><div class="panel"><h2>You didn't make it</h2><p id="deadT"></p><button class="main" id="deadA">Restart this chapter</button><button id="deadB">Start the whole story again</button></div></div>
 <div id="end" hidden><div><h2 id="endH"></h2><p id="endT"></p><p id="endB"></p><button class="main" id="endX">Back to title</button></div></div>
 <script src="story.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="engine.js"></script><script src="models.js"></script><script src="people.js"></script><script src="ship.js"></script><script src="game.js"></script>
+<script src="engine.js"></script><script src="models.js"></script><script src="people.js"></script><script src="human.js"></script><script src="ship.js"></script><script src="game.js"></script>
 </body></html>
