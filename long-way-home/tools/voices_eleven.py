@@ -1,10 +1,11 @@
-# Records every line in game.js and story.js with ElevenLabs. Usage: voices_eleven.py GAME_JS OUTDIR [--dry]
+# Records every line in game.js and story.js with ElevenLabs. Usage: voices_eleven.py GAME_JS OUTDIR [--dry] [--free] [--only=him,her]
+# Reni ('him') is the ready-made voice Roger; he asked for his own cloned voice to be removed, do not bring it back. --free gives unrecorded lines a free voice; --only records just those characters and leaves the rest free.
 # The key is added by the environment for api.elevenlabs.io. Finished lines are kept in voice-cache/, so only new or changed lines cost credits.
 import re,sys,os,json,base64,hashlib,time,subprocess,urllib.request,urllib.error,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'voices.py')).read()
 exec('import re,json,sys,os\n'+src[src.index('G=open(sys.argv[1])'):src.index('# each voice is a blend')])   # gives L, every (who, line)
-CAST={'her':'cgSgspJ2msm6clMCkdW9','him':'bIHbv24MWmeRgasZH58o','Captain Ode':'JBFqnCBsd6RMkjVDRZzb','Bea the cook':'pFZP5JQG7iQjIQuC4Bku','Milo':'TX3LPaxmHKxFdv7VOQHJ','Ines':'FGY2WhTYpPnrIDTdsKH5','Nils':'nPczCjzI2devNBz1zQrb','Amara':'XrExE9yKIg1WjnnlVkGX','Viktor':'N2lVS1w4EtoT3dr4eOWO','Tess':'Xb7hH8MSUJpSbSDYk0k2','Anders':'pqHfZKP75CvOlQylNhV4','story':'EXAVITQu4vr4xnSDxMaL'}
+CAST={'her':'cgSgspJ2msm6clMCkdW9','him':'CwhRBWXzGAHq8TQ4Fs17','Captain Ode':'JBFqnCBsd6RMkjVDRZzb','Bea the cook':'pFZP5JQG7iQjIQuC4Bku','Milo':'TX3LPaxmHKxFdv7VOQHJ','Ines':'FGY2WhTYpPnrIDTdsKH5','Nils':'nPczCjzI2devNBz1zQrb','Amara':'XrExE9yKIg1WjnnlVkGX','Viktor':'N2lVS1w4EtoT3dr4eOWO','Tess':'Xb7hH8MSUJpSbSDYk0k2','Anders':'pqHfZKP75CvOlQylNhV4','story':'EXAVITQu4vr4xnSDxMaL'}
 MOOD=[ ('KATJA! THE ICE','[shouting] '),('I am here!','[shouting] '),('By the rocks!','[shouting] '),('my voice, Katja','[shouting] '),('On the hill!','[shouting] '),('Get back!','[screaming] '),('Help! ','[shouting] '),('Hey! Hey','[shouting] '),('BEAR.','[terrified whisper] '),('Run!','[shouting] '),('Wolves.','[tense whisper] '),('She took our things','[shouting] '),('You idiot!','[crying] '),('woke up and you were GONE','[crying] '),('lost you again','[crying] '),('so sorry','[softly] '),('Not for anything','[softly] '),('She is going down','[scared] '),('Cold! Cold','[gasping] '),('Do not come closer','[scared] '),('Tell me they are gone','[scared] '),('Do not make that face','[weakly] '),('That is what you do','[weakly] '),('That is inconvenient','[weakly] '),('I was really fast','[weakly] '),('Stay with me!','[crying] '),('do not make that','[weakly] '),('it was an honour','[solemnly] '),('You are alive!','[joyful] '),('They are alive!','[joyful] '),('yellow armbands','[softly] '),('Goodbye, Marigold','[softly] '),('Got you!','[excited] '),('Peaches!','[excited] '), # first match wins: part of the line -> how it is said
 ('Dead ahead! Hold on','[shouting] '),('ICE!','[shouting] '),('Ice! That was ice','[shouting] '),('Lifeboats!','[shouting] '),("taking on water",'[panicked] '),('Everybody inside','[shouting] '),('Give me your hand','[shouting] '),('Can you hear me','[shouting] '),('Over here!','[shouting] '),('Follow my voice','[shouting] '),('RENI!','[shouting] '),("jammed. Find something",'[urgently] '),('We jump together','[urgently] '),('You did it! Stairs','[urgently] '),('current is pulling us apart','[shouting] '),("I've got you",'[breathless] '),('Watch out for those barrels','[shouting] '),('Never the red ones','[shouting] '),('Boar!','[shouting] '),('Loose barrels','[urgently] '),('watch out','[shouting] '),
 ('no. No, no','[scared] '),('Which way is up','[scared] '),('Swim to the light','[breathless] '),('Why is there SNOW','[shivering] '),("I'm freezing",'[shivering] '),("can't feel my fingers",'[shivering] '),('before I freeze','[shivering] '),("can't get up",'[weakly] '),("Is that...",'[scared] '),
@@ -26,8 +27,9 @@ def rec(a):
             return w,t,e.code,m
         except Exception as e: time.sleep(3); m=str(e)
     return w,t,'gave up',m
-FREE=set()
-if '--free' in sys.argv: FREE=set(todo); todo=[]; print(len(FREE),'lines use the free voices for now')   # run from the folder with the Kokoro files
+FREE=set(); only=next((a[7:].split(',') for a in sys.argv if a.startswith('--only=')),None)
+if only: FREE={x for x in todo if x[0] not in only}; todo=[x for x in todo if x[0] in only]; print('recording',len(todo),'lines,',sum(len(tag(t)+t) for w,t in todo),'characters',flush=True)
+elif '--free' in sys.argv: FREE=set(todo); todo=[]; print(len(FREE),'lines use the free voices for now')   # run from the folder with the Kokoro files
 with ThreadPoolExecutor(4) as x: bad=[r for r in x.map(rec,todo) if r]
 if bad: print('FAILED',len(bad),bad[:3]); sys.exit(1)
 import phonemizer,espeakng_loader
