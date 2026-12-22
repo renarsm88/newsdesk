@@ -1,7 +1,7 @@
 // Everything personal lives here: names, looks, notes and the last message.
 const STORY = {
-  her: { name: 'You', look: { skin: '#f0c3a2', hair: '#2a1a17', style: 'long', eyes: '#3a2116', brow: '#2a1a17', lips: '#d9787a', top: '#fbf6ec', legs: '#5b86b5', shoes: '#f3efe8', belt: '#8a5a3a', gold: true, wide: true, coat: '#e8705a' } },
-  him: { name: 'Him', look: { skin: '#efc0a0', hair: '#5a3c2b', style: 'swept', eyes: '#40566b', brow: '#4a3024', lips: '#cf8078', top: '#d8c7a6', legs: '#4a4f5a', shoes: '#efe9dd', collar: '#e9dcc0', stubble: true, tall: 1.07, coat: '#4a6b52' } },
+  her: { name: 'Katja', look: { skin: '#f0c3a2', hair: '#2a1a17', style: 'long', eyes: '#3a2116', brow: '#2a1a17', lips: '#d9787a', top: '#fbf6ec', legs: '#5b86b5', shoes: '#f3efe8', belt: '#8a5a3a', gold: true, wide: true, femme: true, sandal: true, fabric: 'gauze', nose: .92, coat: '#e8705a' } },
+  him: { name: 'Reni', look: { skin: '#efc0a0', hair: '#5a3c2b', style: 'swept', eyes: '#40566b', brow: '#4a3024', lips: '#cf8078', top: '#d8c7a6', legs: '#4a4f5a', shoes: '#efe9dd', collar: '#e9dcc0', stubble: true, tall: 1.07, fabric: 'waffle', nose: 1.12, coat: '#4a6b52' } },
   boat: 'Marigold',
   // Five messages in bottles, hidden through the game
   bottles: [
@@ -13,8 +13,8 @@ const STORY = {
   ],
   // Starting stats, 1 to 100. They grow slowly through use, and slower the higher they get.
   stats: {
-    her:     { Speed: 62, Strength: 41, Swimming: 70, Cold: 36, Gathering: 66, Sailing: 45 },
-    him:     { Speed: 55, Strength: 72, Swimming: 48, Cold: 64, Gathering: 34, Sailing: 27 },
+    her:     { Speed: 60, Strength: 63, Swimming: 77, Cold: 34, Gathering: 46, Sailing: 21 },
+    him:     { Speed: 52, Strength: 58, Swimming: 39, Cold: 81, Gathering: 76, Sailing: 43 },
     captain: { Speed: 24, Strength: 50, Swimming: 58, Cold: 77, Gathering: 38, Sailing: 93 },
     cook:    { Speed: 40, Strength: 63, Swimming: 31, Cold: 52, Gathering: 84, Sailing: 22 },
     twinA:   { Speed: 78, Strength: 46, Swimming: 19, Cold: 43, Gathering: 57, Sailing: 12 },
