@@ -52,6 +52,7 @@ h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin
 @media(max-width:600px){#left{top:calc(max(16px,env(safe-area-inset-top)) + 54px);max-width:80vw}#air{top:270px}#toast{top:130px}}
 @media(max-height:520px){h1,h2{font-size:36px}#title{gap:8px}#pads{grid-template-columns:1fr 1fr}}
 button:disabled{opacity:.45;cursor:default}
+#end #cred{font-size:13px;opacity:.75}
 </style></head><body>
 <canvas id="c" aria-label="3D game view"></canvas>
 <div id="tint"></div><div id="frost"></div><div id="hurt"></div>
@@ -70,7 +71,7 @@ button:disabled{opacity:.45;cursor:default}
 <div class="sheet" id="bagS" hidden><div class="team"><h2>Katja's bag</h2><p id="bagE">Nothing in here yet. Search lockers, chests and coolers.</p><div id="bagL"></div><h2 id="craftH" hidden>Make something</h2><div id="craft"></div><button class="main" id="bagX">Keep playing</button></div></div>
 <div class="sheet" id="teamS" hidden><div class="team"><h2>Your team</h2><p>Everyone starts with strengths and weak spots from 1 to 100. Using a skill raises it, but slowly, and the last points are the hardest.</p><div id="cards"></div><button class="main" id="teamX">Keep playing</button></div></div>
 <div class="sheet" id="dead" hidden style="background:rgba(8,12,20,.86)"><div class="panel"><h2>You didn't make it</h2><p id="deadT"></p><button class="main" id="deadA">Restart this chapter</button><button id="deadB">Start the whole story again</button></div></div>
-<div id="end" hidden><div><h2 id="endH"></h2><p id="endT"></p><p id="endB"></p><button class="main" id="endX">Back to title</button></div></div>
+<div id="end" hidden><div><h2 id="endH"></h2><p id="endT"></p><p id="endB"></p><button class="main" id="endX">Back to title</button><p id="cred">Movement recorded by the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. People built from MakeHuman data.</p></div></div>
 <script src="story.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="engine.js"></script><script src="models.js"></script><script src="people.js"></script><script src="human.js"></script><script src="ship.js"></script><script src="game.js"></script>

@@ -195,7 +195,9 @@ def build(name,p):
         for sd in'LR':
             hp_,kn,an=joint(P,'upperleg01.'+sd),joint(P,'lowerleg01.'+sd),joint(P,'foot.'+sd); m=np.sign(OX[:,0])==np.sign(kn[0]); m&=OX[:,1]<hp_[1]-.6; y=OX[:,1]; ax=np.where((y>kn[1])[:,None],kn+(hp_-kn)*((y-kn[1])/(hp_[1]-kn[1]))[:,None],an+(kn-an)*((y-an[1])/(kn[1]-an[1]))[:,None]); ax[:,1]=y; t=np.clip((hp_[1]-.6-y)/(hp_[1]-.6-an[1]),0,1.05); k=1+p['flare']*t**.8; OX[m]=(ax+(OX-ax)*k[:,None]+np.c_[np.sin(y*2.1+OX[:,2]*3)*.03,y*0,np.cos(y*1.7)*.02]*t[:,None])[m]; low=m&(y<an[1]+.25); OX[low,1]-=.28*np.clip((an[1]+.25-y[low])/.5,0,1)
     drop|=set(oa['deleteVerts'].tolist()); sm,sa=proxy(cat('shoes',p['shoes'])['file']); drop|=set(sa['deleteVerts'].tolist())
-    dm=np.zeros(len(P),bool); dm[list(drop)]=True; lg=SW[:,[BI[b] for b in BI if b.startswith(('upperleg','lowerleg'))]].sum(1); dm|=(lg>.6)&(P[:,1]>.75); keep=~dm[FV].all(1); aff=np.max([np.abs(x).max(1) for x in ds.values()],0)>2e-3; face=aff[FV].any(1)|(SW[FV][:,:,BI['head']].mean(1)>.6)
+    # skin that lies well under the clothes is never seen, so leave it out
+    ot0,_=quads(oa); on0=normals(OX,ot0); ot_=cKDTree(OX); bl=np.unique(np.concatenate([np.array(l) for l in loops(ot0)])) if loops(ot0) else np.array([0]); bt_=cKDTree(OX[bl]); FN0=normals(P,bodytris()[0]); dd_,ii_=ot_.query(P,3); near_=dd_[:,0]<.45; out_=((OX[ii_]-P[:,None])*FN0[:,None]).sum(-1).max(1)>-.06; far_=bt_.query(P)[0]>.42; hid=near_&out_&far_&(SW[:,BI['head']]<.2)
+    dm=np.zeros(len(P),bool); dm[list(drop)]=True; dm|=hid; lg=SW[:,[BI[b] for b in BI if b.startswith(('upperleg','lowerleg'))]].sum(1); dm|=(lg>.6)&(P[:,1]>.75); keep=~dm[FV].all(1); aff=np.max([np.abs(x).max(1) for x in ds.values()],0)>2e-3; face=aff[FV].any(1)|(SW[FV][:,:,BI['head']].mean(1)>.6)
     ft,_=bodytris(); FN=normals(P,ft); st=G.image(skin_tex(p),2048 if p.get('hero') else 1024,88); sk=mat(st,rough=.5,extra={'k':'skin'}); MO=[ds[k] for k in keys]
     T,U=bodytris(keep&face); 
     def fullmorph(T,U,node,m): addp(node,P,T,U,UV,SW,m,MO,nrmT=FN)
