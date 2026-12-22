@@ -48,6 +48,7 @@ h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin
 #stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:var(--ink)}
 #pads{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));display:grid;gap:10px;pointer-events:auto}#pads button{width:84px;height:58px;padding:4px;touch-action:none}
 #end{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:24px;overflow:auto;text-align:center;background:rgba(12,18,38,.5)}#end>div{max-width:600px;display:grid;gap:16px;justify-items:center}#end p{margin:0;font-size:20px;white-space:pre-line}
+@media(max-width:600px){#left{top:calc(max(16px,env(safe-area-inset-top)) + 54px);max-width:80vw}#air{top:270px}#toast{top:130px}}
 @media(max-height:520px){h1,h2{font-size:36px}#title{gap:8px}#pads{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <canvas id="c" aria-label="3D game view"></canvas>
