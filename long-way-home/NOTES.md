@@ -28,7 +28,7 @@ Mouse: Esc frees it, clicking the picture locks it. He tried the idea of a separ
 ## Files
 - `story.js` names, looks, stats, bottle messages, background talk, endings. `game.js` chapters and rules. `engine.js` sky, sea, camera effects, sound, voices.
 - `human.js` loads `people/*.json` and their textures and moves them. `people.js` older sculpted people, still used for the otter hat and helpers. `ship.js` cruise ship and crowd (`crowd.json`). `models.js` island, props, raft.
-- `voices.mp3` and `voices.json`: every spoken line with mouth-shape timing.
+- `voices/*.mp3` (packs loaded when needed) and `voices.json`: every spoken line with its pack and mouth-shape timing.
 
 - `motion.json` recorded walking and running (CMU data; keep the credit on the end screen). `music/*.mp3` one looping track per mood.
 

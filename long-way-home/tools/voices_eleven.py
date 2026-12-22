@@ -64,7 +64,16 @@ for w,t in L:
         nxt=W[(w,t)][k+1][1] if k+1<len(W[(w,t)]) else 9e9
         if nxt-c>.09:tr.append([round(max(0,c-off),2),'_'])
     idx[w+'|'+t]=[round(pos/SR,3),round(len(a)/SR,3),tr];buf+=[a,np.zeros(SR//5,np.float32)];pos+=len(a)+SR//5
-import wave
-x=np.clip(np.concatenate(buf),-1,1);f=wave.open('/tmp/_all.wav','wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes((x*32767).astype('<i2').tobytes());f.close()
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/_all.wav','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=8:release=140:makeup=1.6,alimiter=limit=.93:level=false','-ac','1','-b:a','96k',sys.argv[2]+'/voices.mp3'],check=True)
-json.dump(idx,open(sys.argv[2]+'/voices.json','w'),ensure_ascii=False,separators=(',',':')); print('done',len(L),'lines',round(pos/SR),'s',os.path.getsize(sys.argv[2]+'/voices.mp3')//1024,'KB')
+# split into packs of about two and a half minutes, so a phone never holds more than a few at once
+import wave,glob
+x=np.clip(np.concatenate(buf),-1,1); os.makedirs(sys.argv[2]+'/voices',exist_ok=True)
+for f in glob.glob(sys.argv[2]+'/voices/*.mp3'): os.remove(f)
+packs=[];st=0.0
+for k in idx:
+    s,d=idx[k][0],idx[k][1]
+    if not packs or s+d-st>150: st=max(0,s-.1); packs.append([st,0])
+    packs[-1][1]=s+d+.15; idx[k][0]=round(s-st,3); idx[k].append(len(packs)-1)
+for n,(a,b) in enumerate(packs):
+    f=wave.open('/tmp/_p.wav','wb');f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes((x[int(a*SR):int(b*SR)]*32767).astype('<i2').tobytes());f.close()
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/_p.wav','-af','highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=8:release=140:makeup=1.6,alimiter=limit=.93:level=false','-ac','1','-b:a','96k',f'{sys.argv[2]}/voices/{n}.mp3'],check=True)
+json.dump(idx,open(sys.argv[2]+'/voices.json','w'),ensure_ascii=False,separators=(',',':')); print('done',len(L),'lines',round(pos/SR),'s in',len(packs),'packs')
