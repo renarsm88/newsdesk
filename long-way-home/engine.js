@@ -110,7 +110,7 @@ function endCut(){ stopVoice(); S.cut=false; S.skip=false; S.shot=null; document
 function doSkip(){ if(!S.cut||S.skip)return; S.skip=true; $('fade').style.transition='none'; $('fade').style.opacity=1; $('card').style.opacity=0; const q=S.timers.filter(x=>!x.f); S.timers=S.timers.filter(x=>x.f); if(S.line)endLine(); q.forEach(x=>x.r()); }
 function shot(a,b,la,lb,d=6,ship=false){ S.shot={a:V(...a),b:V(...b),la:V(...la),lb:V(...lb),t:S.t,d,ship}; return wait(d); }
 async function card(h,p){ if(S.skip)return; const c=$('card'); c.children[0].textContent=h; c.children[1].textContent=p; c.style.opacity=1; await wait(2.8); c.style.opacity=0; await wait(.6); }
-function goal(txt,list=[]){ const g=$('goal'); g.textContent=''; const b=document.createElement('b'); b.textContent=txt; g.append(b); for(const [n,h,w] of list){ const s=document.createElement('span'); s.textContent=w>1?`${n} ${Math.min(h,w)}/${w}`:n; if(h>=w)s.className='ok'; g.append(s);} }
+function goal(txt,list=[]){ const g=$('goal'); g.textContent=''; g.style.display=txt?'':'none'; if(!txt)return; const b=document.createElement('b'); b.textContent=txt; g.append(b); for(const [n,h,w] of list){ const s=document.createElement('span'); s.textContent=w>1?`${n} ${Math.min(h,w)}/${w}`:n; if(h>=w)s.className='ok'; g.append(s);} }
 
 /* ---- input ---- */
 let isTouch = matchMedia('(pointer:coarse)').matches, yaw=0, pitch=.3, lastLook=0; const K={}, inp={x:0,y:0,sx:0,sy:0,jump:0,dive:0};

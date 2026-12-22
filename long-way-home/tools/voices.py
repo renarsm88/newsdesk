@@ -10,12 +10,12 @@ who=r"'(her|him|Captain Ode|Bea the cook|Milo|Ines|Anders|Nils|Amara|Viktor|Tess
 L=[]
 for m in re.finditer(who+r"\s*,\s*(?:(?:lost\(\)|h)\?)?"+STR,G):L.append((m[1],m[2]))
 for m in re.finditer(r"say\(null,\s*"+STR,G):L.append(('story',m[1]))
-for name,w in(('calls','him'),('calls2','him'),('hintT','Captain Ode'),('NOPE','her')):
+for name,w in(('calls','him'),('calls2','him'),('HIML','him'),('NOPE','her')):
     b=re.search(name+r"=[\[{](.*?)[\]}]",G)[1]
     for m in re.finditer(STR,b):L.append((w,m[1]))
 SG=open(os.path.dirname(sys.argv[1])+'/story.js').read(); NM={'captain':'Captain Ode','cook':'Bea the cook','twinA':'Milo','twinB':'Ines'}
 b=SG[SG.index('banter:'):SG.index('// Starting stats')]
-for m in re.finditer(r"\['(her|him|captain|cook|twinA|twinB)',\s*"+STR,b): L.append((NM.get(m[1],m[1]),m[2]))
+for m in re.finditer(r"\['(her|him|captain|cook|twinA|twinB|Captain Ode|Bea the cook|Milo|Ines)',\s*"+STR,b): L.append((NM.get(m[1],m[1]),m[2]))
 un=lambda s:re.sub(r"\\(.)",r"\1",s[1:-1])
 un_=lambda s:s[1:-1]
 for n,w in(('nils','Nils'),('viktor','Viktor'),('viktorHurt','Viktor'),('amara','Amara'),('tess','Tess')):

@@ -58,7 +58,7 @@ const talk=async(...l)=>{ for(const [w,t]of l)await say(w,t); };
 
 /* ---- mazes: rooms drawn as a map of letters ---- */
 function maze(M,c,wallAt,doorAt){ const at=(i,j)=>(M[j]||'')[i]||'#',o={}; for(let j=0;j<M.length;j++)for(let i=0;i<M[0].length;i++){ const ch=at(i,j),x=i*c,z=j*c; if(ch==='#'){ let e=false; for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(at(i+a,j+b)!=='#')e=true; if(e){ wallAt(x,z,i,j); box(x-c/2,x+c/2,z-c/2,z+c/2,0,4); } } else { if(ch==='D')doorAt&&doorAt(x,z,at(i-1,j)==='#'); if(ch!=='.')(o[ch]=o[ch]||[]).push({x,z}); } } S.bound=null; return o; }
-function torch(p=70){ const s=new T.SpotLight('#ffe9c4',p,26,.62,.55,1.35); cam.add(s); s.add(s.target); s.target.position.set(0,-.12,-5); s.position.set(.18,-.12,0); const g=new T.PointLight('#ffdcae',1.6,7,1.5); cam.add(g); return s; }
+function torch(p=70){ const own=S.loot.torch; if(!own)p*=.6; const s=new T.SpotLight(own?'#ffe9c4':'#ff9d52',p,26,.62,.55,1.35); cam.add(s); s.add(s.target); s.target.position.set(0,-.12,-5); s.position.set(.18,-.12,0); const g=new T.PointLight('#ffdcae',1.6,7,1.5); cam.add(g); return s; }
 function dark(col,far,ex,hem){ fresh({dark:true}); scene.background=new T.Color(col); scene.fog=new T.Fog(col,1,far); ren.toneMappingExposure=ex; hemi.intensity=hem; }
 
 const C=[
@@ -112,7 +112,7 @@ Object.assign(STORY.stats,{nils:{Speed:31,Strength:57,Swimming:62,Cold:83,Gather
 const CREWIDS=['nils','amara','viktor','tess'];
 const CREW=X=>{ const {spawn,put,face,item,gain,inv,hurt,hurtMate,grow,st,join,vit,save,lost,actors}=X, near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z)<r, crew=()=>S.loot.crew||(S.loot.crew=[]), dead=()=>S.loot.dead||(S.loot.dead=[]);
   let slot=0; const follow=P=>{ P.fol=++slot; P.goal=null; P.pose='stand'; join(P.id); };
-  function add(P){ if(!crew().includes(P.id))crew().push(P.id); follow(P); snd('done'); save(); const t=$('toast'); t.textContent=FOLK[P.id].name+' joined you'; t.style.opacity=1; }
+  function add(P){ if(!crew().includes(P.id))crew().push(P.id); follow(P); snd('done'); save(); const t=$('toast'); t.textContent=FOLK[P.id].name+' joined you'; t.style.opacity=1; S.timers.push({t:S.t+3,r:()=>X.handOver(P)}); }
   function leave(id){ S.loot.crew=crew().filter(q=>q!==id); S.party=S.party.filter(q=>q!==id); }
   function arrive(camp){ slot=0; for(const id of crew()){ if(dead().includes(id)||!HUM[id])continue; const a=2+slot*.7,P=spawn(id,camp.x+Math.sin(a)*3.4,camp.z+Math.cos(a)*3.4,a+3); follow(P); } }
   function die(id){ if(dead().includes(id))return; dead().push(id); leave(id); const P=actors().find(a=>a.id===id); snd('beat'); if(P){ P.fol=0; P.goal=null; P.spd=0; P.pose=S.free?'sit':'lie'; P.eyesShut=true; if(S.free)S.timers.push({t:S.t+4,r(){ P.g.visible=false; }}); } save(); const t=$('toast'); t.textContent=(FOLK[id]?.name||id)+' has died'; t.style.opacity=1; S.timers.push({t:S.t+.8,r:()=>chat(...(DIE[id]||[['her','No. No! Stay with me!'],['him','They are gone, Katja. I am so sorry.']]))}); }
@@ -122,7 +122,7 @@ const CREW=X=>{ const {spawn,put,face,item,gain,inv,hurt,hurtMate,grow,st,join,v
   const Tk=async(...l)=>{ for(const [w,t]of l)await say(w,t); };
   async function meet(P,fn){ const her=S.pl; await cut(async()=>{ const x=her.pos,p=P.pos,d=Math.hypot(p.x-x.x,p.z-x.z)||1,ux=(p.x-x.x)/d,uz=(p.z-x.z)/d; put(her,p.x-ux*1.5,p.z-uz*1.5,0); face(her,p.x,p.z); face(P,her.pos.x,her.pos.z); if(S.mate){ put(S.mate,p.x-ux*1.9-uz*1,p.z-uz*1.9+ux*1,0); face(S.mate,p.x,p.z); } if(P.pose==='wave')P.pose='stand'; const mx=(her.pos.x+p.x)/2,mz=(her.pos.z+p.z)/2,y=S.ground(mx,mz); shot([mx+uz*3.4,y+1.8,mz-ux*3.4],[mx+uz*2.9,y+1.7,mz-ux*2.9],[mx,y+1.35,mz],[mx,y+1.35,mz],30); await wait(.7); await fn(); await fade(1,.5); }); $('fade').style.opacity=1; fade(0,.6); }
   // someone waiting to be found: calls out now and then, louder when she is close
-  function stranger(id,x,z,calls,fn,pose='stand'){ if(crew().includes(id)||dead().includes(id)||!HUM[id]||S.loot['met_'+id])return null; const P=spawn(id,x,z,rnd(6),pose); let t=6,done=false; S.upd.push(dt=>{ if(done||S.cut||S.dying)return; const d=Math.hypot(S.pl.pos.x-P.pos.x,S.pl.pos.z-P.pos.z); if(d<3.1){ done=true; S.loot['met_'+id]=1; meet(P,()=>fn(P)); return; } if(d<75&&!S.line&&(t-=dt)<0){ t=11+Math.random()*7; S.near=1; bubble(FOLK[id].name,calls[Math.random()*calls.length|0],P,S.pl.pos); } }); return P; }
+  function stranger(id,x,z,calls,fn,pose='stand'){ if(crew().includes(id)||dead().includes(id)||!HUM[id]||S.loot['met_'+id])return null; const P=X.carry(spawn(id,x,z,rnd(6),pose)); let t=6,done=false; S.upd.push(dt=>{ if(done||S.cut||S.dying)return; const d=Math.hypot(S.pl.pos.x-P.pos.x,S.pl.pos.z-P.pos.z); if(d<3.1){ done=true; S.loot['met_'+id]=1; meet(P,()=>fn(P)); return; } if(d<75&&!S.line&&(t-=dt)<0){ t=11+Math.random()*7; S.near=1; bubble(FOLK[id].name,calls[Math.random()*calls.length|0],P,S.pl.pos); } }); return P; }
   const food=()=>['fish','meat','berry'].some(k=>inv()[k]>0)||S.loot.food&&!S.loot.ate, giveFood=()=>{ for(const k of['fish','meat','berry'])if(inv()[k]>0){ inv()[k]--; return; } S.loot.ate=1; };
 
   const PEOPLE={

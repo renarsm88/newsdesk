@@ -58,6 +58,27 @@ const STORY = {
       [['him', 'After you. You earned this one.']]
     ]
   },
+  // Unhurried conversations on the cruise. Each person moves on to the next one when she comes back
+  cruise: {
+    him: [
+      [['her', "You have been smiling at the sea for ten minutes."], ['him', "I'm not smiling at the sea. You keep walking in front of it."], ['her', "That was almost smooth."], ['him', "I practised it in the cabin."]],
+      [['him', "What do you want to do tomorrow?"], ['her', "Nothing. I want to do nothing, very slowly, in the sun."], ['him', "I can help with that. I am extremely good at nothing."], ['her', "I know, Reni. I live with you."]],
+      [['her', "Are you happy we came?"], ['him', "I was happy at the harbour, when you pretended the suitcase wasn't heavy."], ['her', "It wasn't heavy."], ['him', "You named it, Katja. You were swearing at it by name."]],
+      [['him', "Listen. If I ever get lost, just follow the complaining."], ['her', "That is how I find you in the supermarket."]]
+    ],
+    captain: [
+      [['Captain Ode', "Good evening! Enjoying the Marigold?"], ['her', "She's beautiful. Is she old?"], ['Captain Ode', "Thirty-one years, and never late. I can't say the same about myself."], ['her', "Is this your last trip?"], ['Captain Ode', "Second to last. That is what I tell my wife every time."]],
+      [['her', "What is the strangest thing you have seen out here?"], ['Captain Ode', "A piano. Floating, upright, in the middle of nowhere."], ['her', "What did you do?"], ['Captain Ode', "We fished it out. You danced past it on your way here."]]
+    ],
+    cook: [
+      [['Bea the cook', "You there, with the lovely hair. Taste this and be honest."], ['her', "It needs salt."], ['Bea the cook', "Finally! Eleven years I ask people, and everybody says it's wonderful."], ['her', "It is wonderful. It needs salt."]],
+      [['her', "Do you ever get a day off?"], ['Bea the cook', "I had one in March. I spent it cooking."]]
+    ],
+    twins: [
+      [['Ines', "We got married on Saturday! Do we look married?"], ['her', "You look very married."], ['Milo', "I look seasick."], ['Ines', "That's how you can tell."]],
+      [['Milo', "How long have you two been together?"], ['her', "Long enough to know when he's lying about being hungry."], ['Ines', "Milo cried at the wedding."], ['Milo', "There was wind. It was a windy church."]]
+    ]
+  },
   // Longer talks with Reni on the island, when she walks up to him
   talks: [
     [['her', "What is the first thing you'll do when we get home?"], ['him', "Shower. Then sleep. Then shower again."], ['her', "I'm going to eat burek until I can't move."], ['him', "Can I come?"], ['her', "You can carry me home after."]],
