@@ -16,12 +16,13 @@ Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f
 
 ## Files
 - `story.js` names, looks, stats, bottle messages, background talk, endings. `game.js` chapters and rules. `engine.js` sky, sea, camera effects, sound, voices.
-- `human.js` loads `people/*.glb` and moves them. `people.js` older sculpted people, still used for the otter hat and helpers. `ship.js` cruise ship and crowd (`crowd.json`). `models.js` island, props, raft.
+- `human.js` loads `people/*.json` and their textures and moves them. `people.js` older sculpted people, still used for the otter hat and helpers. `ship.js` cruise ship and crowd (`crowd.json`). `models.js` island, props, raft.
 - `voices.mp3` and `voices.json`: every spoken line with mouth-shape timing.
 
 ## Tools (Python, in `tools/`)
 - `voices.py GAME_JS OUTDIR` records all lines found in game.js and story.js with Kokoro (needs kokoro-v1.0.onnx and voices-v1.0.bin beside it). Run it again after changing any line, or that line is silent.
 - `build_people.py OUTDIR [name]` makes the people; the PEOPLE table at the bottom holds height, face, hair and clothes. Needs MHDATA pointing at the `assets` folder of the `ara3d-data` npm package (CC0 MakeHuman data; only its data is read).
+- `split_glb.py people` must run after build_people.py: it turns the .glb files into .json plus images. The page host does not give .glb files to visitors on a public link.
 - `build_crowd.py crowd.json` makes the crowd bodies. `browser-test.js` is the Playwright helper; its paths need adjusting.
 
 ## Ideas not done yet

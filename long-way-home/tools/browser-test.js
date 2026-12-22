@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const D='/home/user/newsdesk/long-way-home',O='/tmp/claude-0/s/894570478329/scratchpad/shots/';fs.mkdirSync(O,{recursive:true});
-exports.open=async(w=1100,h=640)=>{const s=http.createServer((q,r)=>{const f=path.join(D,q.url==='/'?'index.html':q.url.slice(1));if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':'text/html'});r.end(fs.readFileSync(f));}).listen(0);
+exports.open=async(w=1100,h=640)=>{const s=http.createServer((q,r)=>{const f=path.join(D,q.url==='/'?'index.html':q.url.slice(1));if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.webp')?'image/webp':'text/html'});r.end(fs.readFileSync(f));}).listen(0);
 const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:w,height:h}});
 p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|deprecated|ERR_|404/.test(m.text()))console.log('LOG',m.text().slice(0,600))});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));
 await p.route('**/three.min.js',r=>r.fulfill({path:'/tmp/claude-0/s/894570478329/scratchpad/dl/package/build/three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
