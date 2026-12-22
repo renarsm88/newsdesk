@@ -58,6 +58,17 @@ const STORY = {
       [['him', 'After you. You earned this one.']]
     ]
   },
+  // Longer talks with Reni on the island, when she walks up to him
+  talks: [
+    [['her', "What is the first thing you'll do when we get home?"], ['him', "Shower. Then sleep. Then shower again."], ['her', "I'm going to eat burek until I can't move."], ['him', "Can I come?"], ['her', "You can carry me home after."]],
+    [['him', "Do you think anyone is looking for us?"], ['her', "Of course. My mother alone will have called three navies."], ['him', "Only three?"], ['her', "It's still early."]],
+    [['her', "How do you stay so calm?"], ['him', "I'm not calm. I'm Latvian. It looks the same from outside."], ['her', "So inside you're screaming."], ['him', "Very quietly. In order not to bother anyone."]],
+    [['him', "You were amazing back there, you know. On the ship."], ['her', "I was terrified."], ['him', "You can be both. You usually are."], ['her', "Was that a compliment?"], ['him', "I'm working on them."]],
+    [['her', "Teach me something in Latvian."], ['him', "Say, es tevi mīlu."], ['her', "Es tevi mīlu. What did I just say?"], ['him', "You said, please give Reni the last berry."], ['her', "I know what it means, idiot. Volim te."]],
+    [['him', "If we had to live here, what would you miss most?"], ['her', "Coffee. Real coffee. Then music. Then you, on the days you annoy me."], ['him', "I'd be right here."], ['her', "Exactly."]],
+    [['her', "Is it always this cold where you come from?"], ['him', "No. Sometimes it's wet as well."], ['her', "You're really selling it."], ['him', "In June the sun barely sets. Everybody jumps over fires with flowers on their heads."], ['her', "And you say Serbians are loud."]],
+    [['him', "I've been thinking. We should get a dog."], ['her', "We are lost on a frozen island."], ['him', "So it's not a no."], ['her', "It's a big dog. A warm one. I get to name it."]]
+  ],
   // Starting stats, 1 to 100. They grow slowly through use, and slower the higher they get.
   stats: {
     her:     { Speed: 60, Strength: 63, Swimming: 77, Cold: 34, Gathering: 46, Sailing: 21 },
