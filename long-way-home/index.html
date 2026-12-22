@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The long way home</title>
+<meta name="claude:search" content="A single-player 3D story adventure game about a couple on a boat trip that ends in a shipwreck. The player scouts the boat, escapes flooding cabins, swims to the surface, gathers materials on a forest island, builds a raft and sails to other islands to find survivors. Stylised low-poly look with film-like cutscenes, for keyboard and mouse or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6ea;--hot:#ff8a5c;--deep:#142a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ink);font:500 16px/1.45 "Nunito Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;color:var(--ink);background:rgba(16,34,50,.72);border:0;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer}
+button:hover{background:#28475f}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.main{background:var(--hot);color:#2b1108}button.main:hover{background:#ffa27c}
+h1,h2{font:400 clamp(38px,7vw,68px)/1.02 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:max(28px,env(safe-area-inset-top)) max(6vw,20px) max(6vh,28px);background:linear-gradient(0deg,rgba(24,22,44,.78),rgba(24,22,44,0) 62%);overflow:auto;z-index:6}
+#title p{margin:0;max-width:44ch;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#chaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;width:min(760px,100%)}#chaps button{text-align:left}
+#hud{position:fixed;inset:0;pointer-events:none}
+#goal{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));max-width:min(340px,58vw);background:rgba(16,34,50,.72);border-radius:12px;padding:10px 14px}
+#goal b{display:block;font-size:17px;line-height:1.3}#goal span{display:inline-block;margin:4px 12px 0 0;font-size:15px}#goal .ok{color:#a9e6a0}
+#top{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:8px;z-index:5}
+#mark{position:absolute;left:0;top:0;text-align:center;font-weight:700;font-size:14px;text-shadow:0 1px 4px #000}
+#mark i{display:block;width:14px;height:14px;margin:0 auto 5px;background:var(--hot);border:2px solid #fff;transform:rotate(45deg)}
+#hint{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);background:var(--ink);color:#1c2b38;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
+#air{position:absolute;left:50%;top:max(110px,16%);transform:translateX(-50%);width:min(300px,60vw);text-align:center;font-weight:700;text-shadow:0 1px 4px #000}
+#air div{height:12px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;margin-top:4px}#air i{display:block;height:100%;background:#8fe3f2}
+.bar{position:fixed;left:0;right:0;height:9vh;background:#000;transition:transform .7s;z-index:2}
+#b1{top:0;transform:translateY(-101%)}#b2{bottom:0;transform:translateY(101%)}.cut .bar{transform:none!important}
+#say{position:fixed;left:50%;bottom:calc(9vh + 22px);transform:translateX(-50%);width:min(680px,calc(100vw - 32px));text-align:center;font-size:clamp(18px,2.4vw,23px);line-height:1.35;text-shadow:0 2px 8px #000,0 0 3px #000;z-index:4;pointer-events:none}
+#say b{display:block;font-size:15px;color:#ffc3a3}
+#fade{position:fixed;inset:0;background:#05090d;opacity:0;pointer-events:none;z-index:3}
+#tint{position:fixed;inset:0;pointer-events:none;background:radial-gradient(rgba(10,70,90,.25) 25%,rgba(0,20,34,.85));opacity:0;transition:opacity .4s}
+#card{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:8px;padding:20px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 14px rgba(0,0,0,.6)}#card p{margin:0;font-size:18px}
+.sheet{position:fixed;inset:0;display:grid;place-items:center;background:rgba(6,14,22,.66);z-index:8;padding:20px;overflow:auto}
+.note{background:#fffdf8;color:#26323b;padding:30px 28px;width:min(460px,100%);border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:19px}.note p{margin:0 0 20px;white-space:pre-line}
+.panel{background:#1b3549;padding:26px;border-radius:16px;width:min(440px,100%);display:grid;gap:12px}.panel h2{font-size:36px}.panel p{margin:0}
+#touch{position:fixed;inset:0;pointer-events:none;z-index:1}
+#stick{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(16,34,50,.45);border:2px solid rgba(255,255,255,.5);pointer-events:auto;touch-action:none}
+#stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:var(--ink)}
+#pads{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));display:grid;gap:10px;pointer-events:auto}#pads button{width:84px;height:58px;padding:4px;touch-action:none}
+#end{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:24px;overflow:auto;text-align:center;background:rgba(12,18,38,.5)}#end>div{max-width:600px;display:grid;gap:16px;justify-items:center}#end p{margin:0;font-size:20px;white-space:pre-line}
+@media(max-height:520px){h1,h2{font-size:36px}#title{gap:8px}#pads{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<canvas id="c" aria-label="3D game view"></canvas>
+<div id="tint"></div>
+<div id="touch" hidden><div id="stick"><i></i></div><div id="pads"><button id="pE">Use</button><button id="pJ">Jump</button><button id="pD">Dive</button></div></div>
+<div id="hud" hidden><div id="goal"></div><div id="mark"><i></i><span></span></div><div id="hint" hidden></div><div id="air" hidden>Breath<div><i></i></div></div></div>
+<div class="bar" id="b1"></div><div class="bar" id="b2"></div><div id="fade"></div>
+<div id="card"><h2></h2><p></p></div><div id="say" aria-live="polite"></div>
+<div id="top"><button id="skip" hidden>Skip scene</button><button id="pause" hidden>Pause</button></div>
+<section id="title"><h1>The long way home</h1><p>A boat trip for two. A storm nobody saw coming. An island that isn't on the map.</p>
+<p id="load">Getting the boat ready…</p>
+<div class="row" id="menu" hidden><button class="main" id="play">Start the story</button><button id="cont" hidden>Continue</button><button id="chb">Chapters</button></div>
+<div id="chaps" hidden></div></section>
+<div class="sheet" id="noteS" hidden><div class="note"><p id="noteT"></p><button class="main" id="noteX">Keep it safe</button></div></div>
+<div class="sheet" id="pauseS" hidden><div class="panel"><h2>Paused</h2>
+<p id="help">Move with W A S D or the arrow keys. Drag the mouse to look around. Hold Shift to run, Space to jump or swim up, C to dive, E to use things.</p>
+<button class="main" id="resume">Keep playing</button><button id="mute">Turn sound off</button><button id="again">Restart this chapter</button><button id="home">Back to title</button></div></div>
+<div id="end" hidden><div><h2 id="endH"></h2><p id="endT"></p><p id="endB"></p><button class="main" id="endX">Back to title</button></div></div>
+<script src="story.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="engine.js"></script><script src="models.js"></script><script src="game.js"></script>
+</body></html>
