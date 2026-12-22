@@ -12,6 +12,8 @@ Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f
 - Solid people and barrels. A bag (I), team stats 1 to 100 that grow slowly (T).
 - Health returns 1 point a minute. A barrel costs 1.5, other dangers more. Rakija and red mushrooms make the screen sway.
 - If Katja dies after landing she starts again from the shore. If Reni dies she goes on alone and it gets harder.
+- The goal is 4 to 8 hours of play with more characters. Build and test new story with the free voices first, record with ElevenLabs once the script is settled (he plans the Starter plan, and Creator for the month of the big recording).
+- Reni's voice may be cloned from his own recordings. Do not clone Katja's without her consent.
 - More characters will come: he sends names and photos.
 
 ## Files
