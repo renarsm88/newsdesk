@@ -4,13 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 import kokoro_onnx
 from kokoro_onnx import Kokoro
 import soundfile as sf
-G=open(sys.argv[1]).read(); OUT=sys.argv[2]
+G=open(sys.argv[1]).read()+open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])),'survival.js')).read(); OUT=sys.argv[2]
 STR=r"""('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")"""
-who=r"'(her|him|Captain Ode|Bea the cook|Milo|Ines)'"
+who=r"'(her|him|Captain Ode|Bea the cook|Milo|Ines|Anders|Nils|Amara|Viktor|Tess)'"
 L=[]
 for m in re.finditer(who+r"\s*,\s*(?:(?:lost\(\)|h)\?)?"+STR,G):L.append((m[1],m[2]))
 for m in re.finditer(r"say\(null,\s*"+STR,G):L.append(('story',m[1]))
-for name,w in(('calls','him'),('hintT','Captain Ode'),('NOPE','her')):
+for name,w in(('calls','him'),('calls2','him'),('hintT','Captain Ode'),('NOPE','her')):
     b=re.search(name+r"=[\[{](.*?)[\]}]",G)[1]
     for m in re.finditer(STR,b):L.append((w,m[1]))
 SG=open(os.path.dirname(sys.argv[1])+'/story.js').read(); NM={'captain':'Captain Ode','cook':'Bea the cook','twinA':'Milo','twinB':'Ines'}
@@ -18,9 +18,12 @@ b=SG[SG.index('banter:'):SG.index('// Starting stats')]
 for m in re.finditer(r"\['(her|him|captain|cook|twinA|twinB)',\s*"+STR,b): L.append((NM.get(m[1],m[1]),m[2]))
 un=lambda s:re.sub(r"\\(.)",r"\1",s[1:-1])
 un_=lambda s:s[1:-1]
+for n,w in(('nils','Nils'),('viktor','Viktor'),('viktorHurt','Viktor'),('amara','Amara'),('tess','Tess')):
+    b=re.search(n+r":\(x,z\)=>.*?stranger\('\w+',x,z,\[(.*?)\]",G,re.S)
+    for m in re.finditer(STR,b[1]):L.append((w,m[1]))
 L=list(dict.fromkeys((w,un(t)) for w,t in L if len(t)>3 and un_(t) not in('Speed','Strength','Swimming','Cold','Gathering','Sailing')))
 # each voice is a blend of two or three, with a base pace
-V={'her':({'af_heart':.8,'af_bella':.2},.97),'him':({'am_michael':.55,'am_fenrir':.3,'am_puck':.15},.97),'Captain Ode':({'bm_george':.6,'bm_fable':.4},.93),'Bea the cook':({'bf_emma':.7,'af_bella':.3},1.0),'Milo':({'am_puck':.7,'am_fenrir':.3},1.03),'Ines':({'af_bella':.65,'af_nicole':.0,'af_sarah':.35},1.03),'story':({'bf_emma':.6,'af_heart':.4},.86)}
+V={'her':({'af_heart':.8,'af_bella':.2},.97),'him':({'am_michael':.55,'am_fenrir':.3,'am_puck':.15},.97),'Captain Ode':({'bm_george':.6,'bm_fable':.4},.93),'Bea the cook':({'bf_emma':.7,'af_bella':.3},1.0),'Milo':({'am_puck':.7,'am_fenrir':.3},1.03),'Ines':({'af_bella':.65,'af_nicole':.0,'af_sarah':.35},1.03),'Nils':({'bm_lewis':.5,'am_onyx':.5},.92),'Amara':({'bf_isabella':.7,'af_kore':.3},1.0),'Viktor':({'bm_daniel':1.0},.97),'Tess':({'af_nova':.6,'af_sky':.4},1.05),'Anders':({'bm_lewis':.6,'bm_george':.4},.86),'story':({'bf_emma':.6,'af_heart':.4},.86)}
 TENDER=('best thing I have ever seen','Until I heard you','right there with you','Not without you','Seven','get lost in the desert','Everything goes quiet','A hand closes','different directions','She goes on alone','You promised','I think you kept','So I am getting us home',"didn't make it",'Were you scared','I have got you',"I've got you",'heard you behind that door','finish this for him')
 FAST={'ROCKS','ICE!','Lifeboats!','Katja! Give','taking on water','Everybody inside','RENI','Over here','Can you hear'}
 VM={**dict.fromkeys('mbp','m'),**dict.fromkeys('fv','f'),**dict.fromkeys('tdnlθðɾ','d'),**dict.fromkeys('sz','s'),**dict.fromkeys('ʃʒʧʤɹr','S'),**dict.fromkeys('kɡghŋ','k'),**dict.fromkeys('wuʊ','w'),**dict.fromkeys('oɔOQ','o'),**dict.fromkeys('ɑaæAIWɐY','a'),**dict.fromkeys('ɛeʌəɜᵊɚ','e'),**dict.fromkeys('iɪjᵻ','i')}

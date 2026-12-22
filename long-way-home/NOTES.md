@@ -16,6 +16,15 @@ Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f
 - Reni's voice may be cloned from his own recordings. Do not clone Katja's without her consent.
 - More characters will come: he sends names and photos.
 
+## Where it stands
+Part 1, island survival, is built (`survival.js`): day and night, hunger, fishing, hunting, shelter, blizzard, cave, shipwreck, wolves, a bear, and four strangers (Nils and Amara are loyal, Viktor steals the food at night and can be forgiven later, Tess depends on whether Katja shares food). Anyone can die; `S.loot.crew` and `S.loot.dead` keep track, and the ending counts who made it home.
+The new scenes use free voices until he has approved the words. Then run `voices_eleven.py` without `--free` (about 9,900 credits).
+
+## Next, in this order (one part at a time, he plays each before the next)
+1. Bigger islands to visit (1.5 to 2.5 h): each survivor's island gets its own story, puzzles and dangers.
+2. New characters (1 to 2 h): their own jobs, secrets and conversations, plus people he adds from photos.
+Mouse: Esc frees it, clicking the picture locks it. He tried the idea of a separate toggle and does not want it for now.
+
 ## Files
 - `story.js` names, looks, stats, bottle messages, background talk, endings. `game.js` chapters and rules. `engine.js` sky, sea, camera effects, sound, voices.
 - `human.js` loads `people/*.json` and their textures and moves them. `people.js` older sculpted people, still used for the otter hat and helpers. `ship.js` cruise ship and crowd (`crowd.json`). `models.js` island, props, raft.
@@ -23,8 +32,11 @@ Playable page: the claude.ai artifact "The long way home" (slug a7e9916f-cb06-4f
 
 - `motion.json` recorded walking and running (CMU data; keep the credit on the end screen). `music/*.mp3` one looping track per mood.
 
+- `voice-cache/` holds the finished ElevenLabs recordings. Keep it: without it every line would be paid for again.
+
 ## Tools (Python, in `tools/`)
 - `voices.py GAME_JS OUTDIR` records all lines found in game.js and story.js with Kokoro (needs kokoro-v1.0.onnx and voices-v1.0.bin beside it). Run it again after changing any line, or that line is silent.
+- `voices_eleven.py GAME_JS OUTDIR` records with ElevenLabs (the cast and moods are at the top; `--dry` only counts characters). The key is saved in the "newsdesk" cloud environment for api.elevenlabs.io. Only new or changed lines cost credits. This is the main voice tool now; `voices.py` is for free test voices.
 - `build_people.py OUTDIR [name]` makes the people; the PEOPLE table at the bottom holds height, face, hair and clothes. Needs MHDATA pointing at the `assets` folder of the `ara3d-data` npm package (CC0 MakeHuman data; only its data is read).
 - `split_glb.py people` must run after build_people.py: it turns the .glb files into .json plus images. The page host does not give .glb files to visitors on a public link.
 - `build_crowd.py crowd.json` makes the crowd bodies. `browser-test.js` is the Playwright helper; its paths need adjusting.

@@ -10,6 +10,7 @@ async function loadPerson(url){ const j=await (await fetch(url)).json(),bin=atob
   return {x:j.x,bones,ib,parts}; }
 async function loadPeople(on){ let n=0; await Promise.all(HUMANS.map(async h=>{ HUM[h]=await loadPerson(`people/${h}.json`); on&&on(++n/HUMANS.length); })); }
 
+let crewReady=null; const loadCrew=()=>crewReady||(crewReady=Promise.all(CREWIDS.map(async h=>{ try{ HUM[h]=await loadPerson(`people/${h}.json`); }catch(e){ console.info('no',h); } })));
 /* ---- a person ---- */
 const qE=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z)),qU=(a,b)=>new T.Quaternion().setFromUnitVectors(a.clone().normalize(),b.clone().normalize());
 const personOld=person;
